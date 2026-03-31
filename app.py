@@ -1,7 +1,6 @@
 import streamlit as st
 import pickle
 import numpy as np
-from pyngrok import ngrok
  
 # Load trained model
 model = pickle.load(open("talented_model.pkl", "rb"))
@@ -24,9 +23,7 @@ if st.button("Predict Talent"):
     prediction = model.predict(features)
     st.success(f"Predicted Talent Cluster: {prediction[0]}")
  
-# Ngrok public URL for live access
-public_url = ngrok.connect(addr="8501")
-print("Your app is live at:", public_url.public_url)
+
  
  
  
